@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spacedreamer's Real Estate — Strategic Real Estate Guidance</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Fraunces (expressive editorial serif), Newsreader (refined body serif), Inter (crisp UI sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Fraunces', 'Georgia', 'serif'],
+            serif: ['Newsreader', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            ink: '#000000',
+            paper: '#FFFFFF',
+            hairline: '#E5E5E5',
+            muted: '#525252',
+          },
+          boxShadow: {
+            scheduler: '0 2px 14px rgba(0, 0, 0, 0.05)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Editorial typography refinements */
+    body {
+      background-color: #FFFFFF;
+      color: #000000;
+      font-family: 'Newsreader', Georgia, serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .font-editorial-display {
+      font-family: 'Fraunces', Georgia, serif;
+      font-variation-settings: "SOFT" 50, "WONK" 0;
+      letter-spacing: -0.025em;
+    }
+
+    /* Smooth pill button transition */
+    .btn-pill {
+      background-color: #000000;
+      color: #FFFFFF;
+      border-radius: 9999px;
+      transition: transform 0.18s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn-pill:hover {
+      background-color: #222222;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14);
+    }
+    .btn-pill:active {
+      transform: translateY(0);
+    }
+
+    /* Editorial link underline */
+    .editorial-link {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      text-decoration-thickness: 1px;
+      transition: opacity 0.2s ease;
+    }
+    .editorial-link:hover {
+      opacity: 0.65;
+    }
+
+    /* Pill inputs matching screenshot */
+    .pill-input {
+      border: 1px solid #404040;
+      border-radius: 9999px;
+      padding: 0.72rem 1.25rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.925rem;
+      color: #000000;
+      background-color: #FFFFFF;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .pill-input:focus {
+      outline: none;
+      border-color: #000000;
+      box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.08);
+    }
+
+    .pill-textarea {
+      border: 1px solid #404040;
+      border-radius: 24px;
+      padding: 0.9rem 1.25rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.925rem;
+      color: #000000;
+      background-color: #FFFFFF;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .pill-textarea:focus {
+      outline: none;
+      border-color: #000000;
+      box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Time slot button styling */
+    .slot-btn {
+      border: 1px solid #DCDCDC;
+      background-color: #FFFFFF;
+      color: #000000;
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      font-size: 0.875rem;
+      transition: all 0.16s ease;
+    }
+    .slot-btn:hover {
+      border-color: #000000;
+      background-color: #FAFAFA;
+    }
+    .slot-btn.selected {
+      background-color: #000000;
+      color: #FFFFFF;
+      border-color: #000000;
+    }
+  </style>
+</head>
+<body class="bg-white text-black selection:bg-black selection:text-white">
+
+  <!-- ==================== 1. HEADER / NAVIGATION ==================== -->
+  <header id="home" class="w-full bg-white sticky top-0 z-40 border-b border-transparent transition-colors duration-200" id="main-header">
+    <div class="max-w-[1380px] mx-auto px-6 sm:px-10 lg:px-14 h-24 flex items-center justify-between">
+      <!-- Brand Logo -->
+      <a href="#home" class="font-editorial-display font-bold text-xl sm:text-[23px] tracking-tight text-black">
+        Spacedreamer's Real Estate
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex items-center space-x-8 text-[15px] font-serif text-black">
+        <a href="#home" data-nav="home" class="nav-item underline underline-offset-4 decoration-1">Home</a>
+        <a href="#services" data-nav="services" class="nav-item hover:underline underline-offset-4 decoration-1">Services</a>
+        <a href="#about" data-nav="about" class="nav-item hover:underline underline-offset-4 decoration-1">About</a>
+        <a href="#contact" data-nav="contact" class="nav-item hover:underline underline-offset-4 decoration-1">Contact</a>
+        <a href="#consultation" class="btn-pill font-serif text-[15px] px-7 py-3.5 ml-2 inline-block">
+          Book now
+        </a>
+      </nav>
+
+      <!-- Mobile Menu Button -->
+      <div class="flex items-center space-x-3 md:hidden">
+        <a href="#consultation" class="btn-pill font-serif text-sm px-5 py-2.5">
+          Book now
+        </a>
+        <button id="mobile-menu-toggle" aria-label="Open Navigation Menu" class="p-2.5 rounded-full border border-neutral-300 text-black hover:bg-neutral-100">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-neutral-200 px-6 pb-6 pt-2 space-y-4 font-serif text-lg">
+      <a href="#home" class="block py-1 underline underline-offset-4">Home</a>
+      <a href="#services" class="block py-1">Services</a>
+      <a href="#about" class="block py-1">About</a>
+      <a href="#contact" class="block py-1">Contact</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== 2. HERO SECTION ==================== -->
+    <section class="max-w-[1380px] mx-auto px-6 sm:px-10 lg:px-14 pt-2 pb-20 sm:pb-28">
+      <div class="relative w-full h-[460px] sm:h-[580px] lg:h-[670px] overflow-hidden bg-neutral-900">
+        <!-- Moody architectural industrial loft interior matching screenshot -->
+        <img
+          src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1800&q=85"
+          onerror="this.onerror=null;this.src='https://placehold.co/1600x800/1c1917/ffffff?text=Architectural+Loft+Interior';"
+          alt="Moody architectural loft interior with steel windows and brick walls"
+          class="w-full h-full object-cover object-center brightness-[0.58] contrast-[1.06] scale-[1.01]"
+        />
+        <!-- Subtle warm architectural vignette -->
+        <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-black/20 to-black/30"></div>
+
+        <!-- Centered Bold Editorial Headline -->
+        <div class="absolute inset-0 flex items-center justify-center px-6 text-center">
+          <h1 class="font-editorial-display font-bold text-white text-4xl sm:text-5xl md:text-6xl lg:text-[66px] leading-[1.08] max-w-4xl drop-shadow-sm">
+            Strategic Real Estate Guidance
+          </h1>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. PROFESSIONAL SERVICES SECTION ==================== -->
+    <section id="services" class="max-w-[1380px] mx-auto px-6 sm:px-10 lg:px-14 py-16 sm:py-24">
+      <h2 class="font-editorial-display font-bold text-4xl sm:text-5xl lg:text-[58px] leading-[1.06] text-black mb-14 sm:mb-20">
+        Professional Services
+      </h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-12 lg:gap-16">
+        <!-- Service Column 1 -->
+        <div class="flex flex-col justify-between">
+          <div>
+            <h3 class="font-editorial-display font-bold text-2xl sm:text-[32px] leading-[1.15] text-black mb-5">
+              Listing<br />Representation
+            </h3>
+            <p class="font-serif text-[16px] sm:text-[17px] leading-[1.6] text-neutral-800 mb-6 max-w-sm">
+              End-to-end management of marketing, showings, and contract execution for sellers.
+            </p>
+          </div>
+          <div>
+            <a href="#consultation" data-service-select="Listing Representation" class="service-trigger editorial-link font-serif text-[16px] text-black inline-block">
+              Schedule Consultation
+            </a>
+          </div>
+        </div>
+
+        <!-- Service Column 2 -->
+        <div class="flex flex-col justify-between">
+          <div>
+            <h3 class="font-editorial-display font-bold text-2xl sm:text-[32px] leading-[1.15] text-black mb-5">
+              Buyer Advisory
+            </h3>
+            <p class="font-serif text-[16px] sm:text-[17px] leading-[1.6] text-neutral-800 mb-6 max-w-sm">
+              Targeted property searches, comparative analysis, and offer strategy for purchasers.
+            </p>
+          </div>
+          <div>
+            <a href="#consultation" data-service-select="Buyer Advisory" class="service-trigger editorial-link font-serif text-[16px] text-black inline-block">
+              Start Search
+            </a>
+          </div>
+        </div>
+
+        <!-- Service Column 3 -->
+        <div class="flex flex-col justify-between">
+          <div>
+            <h3 class="font-editorial-display font-bold text-2xl sm:text-[32px] leading-[1.15] text-black mb-5">
+              Comprehensive<br />Valuation
+            </h3>
+            <p class="font-serif text-[16px] sm:text-[17px] leading-[1.6] text-neutral-800 mb-6 max-w-sm">
+              Evidence-based property appraisal aligned with current market conditions.
+            </p>
+          </div>
+          <div>
+            <a href="#contact" data-proposal-topic="Comprehensive Valuation Request" class="proposal-trigger editorial-link font-serif text-[16px] text-black inline-block">
+              Request Valuation
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. RESERVE A PRIVATE CONSULTATION (BOOKING SECTION) ==================== -->
+    <section id="consultation" class="max-w-[1380px] mx-auto px-6 sm:px-10 lg:px-14 py-20 sm:py-28">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+
+        <!-- Left Column: Title, Copy & Sunlit Architectural Pergola Photo -->
+        <div class="lg:col-span-5 flex flex-col">
+          <h2 class="font-editorial-display font-bold text-4xl sm:text-5xl lg:text-[62px] leading-[1.03] text-black mb-6">
+            Reserve a<br />
+            Private<br />
+            Consultation
+          </h2>
+          <p class="font-serif text-[16px] sm:text-[17px] leading-[1.6] text-neutral-800 max-w-md mb-12 sm:mb-20">
+            Engage with a licensed advisor to evaluate objectives, constraints, and timeline requirements.
+          </p>
+
+          <!-- Architectural Sunlit Pergola / Exterior Photo -->
+          <div class="w-full overflow-hidden bg-neutral-100">
+            <img
+              src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1000&q=85"
+              onerror="this.onerror=null;this.src='https://placehold.co/800x650/e5e5e5/171717?text=Modern+Architectural+Exterior';"
+              alt="Sunlit modern architectural exterior with wooden louvers"
+              class="w-full h-[320px] sm:h-[380px] object-cover object-center"
+            />
+          </div>
+        </div>
+
+        <!-- Right Column: Interactive Acuity-Style Scheduler Widget -->
+        <div class="lg:col-span-7">
+          <!-- Top Right Auth Links -->
+          <div class="flex justify-end items-center space-x-5 mb-5 font-sans text-[11px] font-bold tracking-[0.08em] uppercase text-black">
+            <button type="button" id="open-signup-btn" class="hover:opacity-60 transition-opacity">SIGN UP</button>
+            <button type="button" id="open-login-btn" class="hover:opacity-60 transition-opacity">LOGIN</button>
+          </div>
+
+          <!-- Centered Widget Header -->
+          <div class="text-center mb-6">
+            <h3 class="font-sans font-semibold text-[16px] text-black tracking-tight">Date &amp; Time</h3>
+          </div>
+
+          <!-- APPOINTMENT CARD -->
+          <div class="mb-7">
+            <div class="font-sans text-[10px] font-bold tracking-[0.1em] uppercase text-neutral-700 mb-2">
+              APPOINTMENT
+            </div>
+            <div class="bg-white border border-neutral-200/90 shadow-scheduler px-6 py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+              <div>
+                <div id="appointment-title" class="font-sans font-semibold text-[15px] text-black">
+                  Consultation with Pratheek Nilange
+                </div>
+                <div id="appointment-meta" class="font-sans text-[13.5px] text-neutral-600 mt-0.5">
+                  50 minutes @ ₹45.00
+                </div>
+              </div>
+              <div id="selected-service-badge" class="hidden font-sans text-[11px] font-semibold uppercase tracking-wider px-3 py-1 bg-neutral-100 text-black rounded-full self-start sm:self-center">
+                Advisory Session
+              </div>
+            </div>
+          </div>
+
+          <!-- SCHEDULER BOX: TIME ZONE + DATES + TIME SLOTS -->
+          <div id="scheduler-panel" class="bg-white border border-neutral-200/90 shadow-scheduler px-5 sm:px-8 py-7">
+            <!-- Time Zone Header -->
+            <div class="text-center font-sans text-[10.5px] font-bold tracking-[0.09em] uppercase text-neutral-700 mb-6">
+              TIME ZONE: INDIA STANDARD TIME (GMT+05:30)
+            </div>
+
+            <!-- Date Navigation Columns -->
+            <div class="flex items-center justify-between mb-6">
+              <button
+                type="button"
+                id="prev-days-btn"
+                aria-label="Previous days"
+                class="p-2 rounded-full text-neutral-400 hover:text-black disabled:opacity-25 disabled:cursor-not-allowed transition-colors"
+                disabled
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+                </svg>
+              </button>
+
+              <!-- Two Day Headers -->
+              <div class="grid grid-cols-2 gap-4 sm:gap-6 flex-1 text-center">
+                <div>
+                  <div id="day1-label" class="font-sans text-[10px] font-bold tracking-[0.09em] uppercase text-neutral-600">
+                    TOMORROW
+                  </div>
+                  <div id="day1-name" class="font-sans font-bold text-[15px] text-black mt-0.5">
+                    Monday
+                  </div>
+                  <div id="day1-date" class="font-sans text-[13.5px] text-neutral-700">
+                    Dec 14
+                  </div>
+                </div>
+
+                <div>
+                  <div id="day2-label" class="font-sans text-[10px] font-bold tracking-[0.09em] uppercase text-neutral-600">
+                    THIS WEEK
+                  </div>
+                  <div id="day2-name" class="font-sans font-bold text-[15px] text-black mt-0.5">
+                    Tuesday
+                  </div>
+                  <div id="day2-date" class="font-sans text-[13.5px] text-neutral-700">
+                    Dec 15
+                  </div>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                id="next-days-btn"
+                aria-label="Next days"
+                class="p-2 rounded-full text-black hover:bg-neutral-100 transition-colors"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                </svg>
+              </button>
+            </div>
+
+            <!-- Two-Column Time Slots Grid -->
+            <div id="slots-grid" class="grid grid-cols-2 gap-4 sm:gap-6">
+              <!-- Populated dynamically via JS -->
+            </div>
+
+            <!-- Inline Booking Confirmation Drawer (Appears when user selects a time slot) -->
+            <div id="booking-checkout" class="hidden mt-7 pt-6 border-t border-neutral-200">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                <div>
+                  <span class="font-sans text-[11px] font-bold uppercase tracking-wider text-neutral-500">Selected Slot</span>
+                  <p id="chosen-slot-summary" class="font-sans font-semibold text-sm text-black">
+                    Monday, Dec 14 at 9:00 AM IST
+                  </p>
+                </div>
+                <button type="button" id="cancel-slot-btn" class="font-sans text-xs underline text-neutral-600 hover:text-black self-start">
+                  Change time
+                </button>
+              </div>
+
+              <form id="booking-form" class="space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label class="block font-sans text-xs font-medium text-neutral-700 mb-1">Full Name *</label>
+                    <input type="text" id="book-name" required placeholder="e.g. Aarav Sharma" class="pill-input w-full" />
+                  </div>
+                  <div>
+                    <label class="block font-sans text-xs font-medium text-neutral-700 mb-1">Email Address *</label>
+                    <input type="email" id="book-email" required placeholder="aarav@example.com" class="pill-input w-full" />
+                  </div>
+                </div>
+                <div>
+                  <label class="block font-sans text-xs font-medium text-neutral-700 mb-1">Consultation Focus (Optional)</label>
+                  <input type="text" id="book-notes" placeholder="Acquisition, sale strategy, or valuation inquiry" class="pill-input w-full" />
+                </div>
+                <div class="pt-1 flex items-center justify-between gap-4">
+                  <span class="font-sans text-xs text-neutral-500">Fee: ₹45.00 • Instant calendar invite</span>
+                  <button type="submit" class="btn-pill font-sans font-semibold text-sm px-7 py-3">
+                    Confirm Appointment
+                  </button>
+                </div>
+              </form>
+            </div>
+
+            <!-- Booking Confirmed State -->
+            <div id="booking-confirmed" class="hidden mt-7 pt-6 border-t border-neutral-200 text-center py-4">
+              <div class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-black text-white mb-3">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+              </div>
+              <h4 class="font-editorial-display font-bold text-xl text-black">Private Consultation Reserved</h4>
+              <p id="confirmed-details" class="font-serif text-[15px] text-neutral-700 mt-1 max-w-md mx-auto">
+                Your 50-minute session with Pratheek Nilange is scheduled.
+              </p>
+              <button type="button" id="reset-booking-btn" class="mt-4 editorial-link font-sans text-xs font-semibold uppercase tracking-wider text-black">
+                Schedule Another Session
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== 5. ABOUT / VALUE PROPOSITION SPLIT SECTION ==================== -->
+    <section id="about" class="max-w-[1380px] mx-auto px-6 sm:px-10 lg:px-14 py-20 sm:py-28">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-center">
+        <!-- Left: Tall Vertical Architectural Portrait -->
+        <div class="lg:col-span-6">
+          <div class="w-full overflow-hidden bg-neutral-100">
+            <img
+              src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=1000&q=85"
+              onerror="this.onerror=null;this.src='https://placehold.co/800x960/d6d3d1/171717?text=Senior+Real+Estate+Advisor';"
+              alt="Senior real estate advisor standing in a contemporary glass and wood architectural foyer"
+              class="w-full h-[520px] sm:h-[650px] lg:h-[720px] object-cover object-top"
+            />
+          </div>
+        </div>
+
+        <!-- Right: Editorial Value Proposition & Pill CTA -->
+        <div class="lg:col-span-6 lg:pl-4">
+          <h2 class="font-editorial-display font-bold text-4xl sm:text-5xl lg:text-[62px] leading-[1.04] text-black mb-7">
+            Committed to<br />
+            Informed<br />
+            Property<br />
+            Transactions
+          </h2>
+
+          <p class="font-serif text-[16px] sm:text-[17.5px] leading-[1.65] text-neutral-800 max-w-md mb-10">
+            The team leverages decades of aggregated market data to deliver actionable recommendations that safeguard client interests while maximizing asset value.
+          </p>
+
+          <button type="button" id="learn-more-btn" class="btn-pill font-serif text-[15px] px-11 py-4">
+            Learn More
+          </button>
+
+          <!-- Expandable Credentials Drawer when "Learn More" is clicked -->
+          <div id="credentials-panel" class="hidden mt-8 pt-7 border-t border-neutral-200 max-w-md space-y-4">
+            <div class="grid grid-cols-3 gap-4">
+              <div>
+                <div class="font-editorial-display font-bold text-2xl text-black">18+</div>
+                <div class="font-sans text-[11px] uppercase tracking-wider text-neutral-600 mt-0.5">Years Advisory</div>
+              </div>
+              <div>
+                <div class="font-editorial-display font-bold text-2xl text-black">₹1,400Cr</div>
+                <div class="font-sans text-[11px] uppercase tracking-wider text-neutral-600 mt-0.5">Asset Volume</div>
+              </div>
+              <div>
+                <div class="font-editorial-display font-bold text-2xl text-black">98.4%</div>
+                <div class="font-sans text-[11px] uppercase tracking-wider text-neutral-600 mt-0.5">List-to-Close</div>
+              </div>
+            </div>
+            <p class="font-serif text-[15px] leading-relaxed text-neutral-700">
+              Led by principal advisor Pratheek Nilange, Spacedreamer's Real Estate combines architectural due diligence, zoning intelligence, and institutional-grade valuation models for discerning residential and commercial clients.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. SOCIAL / REAL-TIME UPDATES GALLERY ==================== -->
+    <section class="max-w-[1380px] mx-auto px-6 sm:px-10 lg:px-14 py-20 sm:py-28">
+      <h2 class="font-editorial-display font-bold text-3xl sm:text-4xl lg:text-[46px] text-center text-black mb-12 sm:mb-14">
+        Follow for Real-Time Updates
+      </h2>
+
+      <!-- 4-Column Horizontal Image Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-12 sm:mb-14">
+        <!-- Card 1: Architectural Blueprint Collaboration -->
+        <div class="group relative aspect-square overflow-hidden bg-neutral-100">
+          <img
+            src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=800&q=80"
+            onerror="this.onerror=null;this.src='https://placehold.co/600x600/262626/ffffff?text=Blueprint+Review';"
+            alt="Architects and real estate advisors reviewing floor plans on a timber table"
+            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+          />
+          <div class="absolute inset-0 bg-black/0 group-hover:bg-black/35 transition-colors duration-300 flex items-end p-5 opacity-0 group-hover:opacity-100">
+            <span class="font-sans text-xs font-medium text-white">Q4 Floorplan &amp; Zoning Briefings</span>
+          </div>
+        </div>
+
+        <!-- Card 2: Modern Penthouse Balcony Door -->
+        <div class="group relative aspect-square overflow-hidden bg-neutral-100">
+          <img
+            src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80"
+            onerror="this.onerror=null;this.src='https://placehold.co/600x600/404040/ffffff?text=Modern+Residence';"
+            alt="Advisor walking through sunlit modern glass terrace doors"
+            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+          />
+          <div class="absolute inset-0 bg-black/0 group-hover:bg-black/35 transition-colors duration-300 flex items-end p-5 opacity-0 group-hover:opacity-100">
+            <span class="font-sans text-xs font-medium text-white">Private Off-Market Walkthroughs</span>
+          </div>
+        </div>
+
+        <!-- Card 3: Warm Minimalist Kitchen Island Consultation -->
+        <div class="group relative aspect-square overflow-hidden bg-neutral-100">
+          <img
+            src="https://images.unsplash.com/photo-1556912173-3bb406ef7e77?auto=format&fit=crop&w=800&q=80"
+            onerror="this.onerror=null;this.src='https://placehold.co/600x600/525252/ffffff?text=Client+Advisory';"
+            alt="Clients and advisor discussing property valuation over architectural drawings"
+            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+          />
+          <div class="absolute inset-0 bg-black/0 group-hover:bg-black/35 transition-colors duration-300 flex items-end p-5 opacity-0 group-hover:opacity-100">
+            <span class="font-sans text-xs font-medium text-white">Acquisition Strategy Sessions</span>
+          </div>
+        </div>
+
+        <!-- Card 4: City Skyline Terrace -->
+        <div class="group relative aspect-square overflow-hidden bg-neutral-100">
+          <img
+            src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80"
+            onerror="this.onerror=null;this.src='https://placehold.co/600x600/171717/ffffff?text=Skyline+Terrace';"
+            alt="Panoramic city skyline view from a contemporary landscaped terrace"
+            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+          />
+          <div class="absolute inset-0 bg-black/0 group-hover:bg-black/35 transition-colors duration-300 flex items-end p-5 opacity-0 group-hover:opacity-100">
+            <span class="font-sans text-xs font-medium text-white">Urban Core Market Intelligence</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Centered Pill CTA -->
+      <div class="text-center">
+        <a href="#contact" class="btn-pill font-serif text-[15px] px-10 py-4 inline-block">
+          Connect Now
+        </a>
+      </div>
+    </section>
+
+    <!-- ==================== 7. CONTACT / PROPOSAL FORM SECTION ==================== -->
+    <section id="contact" class="max-w-[1380px] mx-auto px-6 sm:px-10 lg:px-14 py-20 sm:py-28">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-start">
+
+        <!-- Left Column: Title & Subtitle -->
+        <div class="lg:col-span-5">
+          <h2 class="font-editorial-display font-bold text-4xl sm:text-5xl lg:text-[62px] leading-[1.04] text-black mb-6">
+            Request a<br />
+            Tailored<br />
+            Proposal
+          </h2>
+          <p class="font-serif text-[16px] sm:text-[17px] leading-[1.6] text-neutral-800 max-w-md">
+            Provide key project details, and a consultant will supply a comprehensive action plan within one business day.
+          </p>
+        </div>
+
+        <!-- Right Column: Pill-Shaped Editorial Form -->
+        <div class="lg:col-span-7">
+          <form id="proposal-form" class="space-y-6">
+            <!-- Name Field Group -->
+            <div>
+              <div class="font-serif text-[16px] text-black mb-2">Name</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="first-name" class="block font-serif text-[14px] text-black mb-1.5">
+                    First Name <span class="text-neutral-500 text-[13px]">(required)</span>
+                  </label>
+                  <input
+                    type="text"
+                    id="first-name"
+                    name="firstName"
+                    required
+                    class="pill-input w-full"
+                  />
+                </div>
+
+                <div>
+                  <label for="last-name" class="block font-serif text-[14px] text-black mb-1.5">
+                    Last Name <span class="text-neutral-500 text-[13px]">(required)</span>
+                  </label>
+                  <input
+                    type="text"
+                    id="last-name"
+                    name="lastName"
+                    required
+                    class="pill-input w-full"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <!-- Email Field -->
+            <div>
+              <label for="proposal-email" class="block font-serif text-[15px] text-black mb-1.5">
+                Email <span class="text-neutral-500 text-[13px]">(required)</span>
+              </label>
+              <input
+                type="email"
+                id="proposal-email"
+                name="email"
+                required
+                class="pill-input w-full"
+              />
+            </div>
+
+            <!-- Message Field -->
+            <div>
+              <label for="proposal-message" class="block font-serif text-[15px] text-black mb-1.5">
+                Message <span class="text-neutral-500 text-[13px]">(required)</span>
+              </label>
+              <textarea
+                id="proposal-message"
+                name="message"
+                rows="4"
+                required
+                class="pill-textarea w-full resize-y"
+              ></textarea>
+            </div>
+
+            <!-- Submit Pill Button -->
+            <div class="pt-1 flex flex-wrap items-center gap-4">
+              <button type="submit" class="btn-pill font-serif text-[15px] px-10 py-3.5">
+                Send
+              </button>
+
+              <!-- Form Feedback Banner -->
+              <div id="proposal-feedback" class="hidden font-serif text-[15px] text-black bg-neutral-100 border border-neutral-300 rounded-full px-5 py-2.5">
+                Thank you. Your project brief has been received—a consultant will respond within one business day.
+              </div>
+            </div>
+          </form>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== 8. MINIMALIST FOOTER ==================== -->
+  <footer class="border-t border-neutral-200 mt-12">
+    <div class="max-w-[1380px] mx-auto px-6 sm:px-10 lg:px-14 py-12 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+      <div>
+        <a href="#home" class="font-editorial-display font-bold text-lg text-black">
+          Spacedreamer's Real Estate
+        </a>
+        <p class="font-serif text-sm text-neutral-600 mt-1">
+          Strategic Advisory • Bengaluru, India (IST / GMT+05:30)
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-6 font-serif text-sm text-neutral-800">
+        <a href="#home" class="hover:underline underline-offset-4">Home</a>
+        <a href="#services" class="hover:underline underline-offset-4">Services</a>
+        <a href="#consultation" class="hover:underline underline-offset-4">Consultations</a>
+        <a href="#about" class="hover:underline underline-offset-4">About</a>
+        <a href="#contact" class="hover:underline underline-offset-4">Contact</a>
+      </div>
+
+      <div class="font-sans text-xs text-neutral-500">
+        © 2026 Spacedreamer's Real Estate. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== ACCOUNT MODAL (SIGN UP / LOGIN) ==================== -->
+  <div id="auth-modal" class="hidden fixed inset-0 z-50 bg-black/45 backdrop-blur-[2px] flex items-center justify-center p-4">
+    <div class="bg-white border border-neutral-200 max-w-md w-full p-8 shadow-2xl relative">
+      <button type="button" id="close-auth-modal" aria-label="Close modal" class="absolute top-5 right-5 p-2 text-neutral-500 hover:text-black">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <div class="font-sans text-[10px] font-bold tracking-[0.12em] uppercase text-neutral-500 mb-1">
+        CLIENT PORTAL
+      </div>
+      <h3 id="auth-modal-title" class="font-editorial-display font-bold text-2xl text-black mb-2">
+        Client Sign In
+      </h3>
+      <p id="auth-modal-subtitle" class="font-serif text-[15px] text-neutral-700 mb-6">
+        Access your scheduled consultations, property dossiers, and valuation reports.
+      </p>
+
+      <form id="auth-form" class="space-y-4">
+        <div id="auth-name-wrap" class="hidden">
+          <label class="block font-sans text-xs font-medium text-neutral-700 mb-1">Full Name</label>
+          <input type="text" id="auth-name" placeholder="Full Name" class="pill-input w-full" />
+        </div>
+        <div>
+          <label class="block font-sans text-xs font-medium text-neutral-700 mb-1">Email</label>
+          <input type="email" id="auth-email" required placeholder="client@domain.com" class="pill-input w-full" />
+        </div>
+        <div>
+          <label class="block font-sans text-xs font-medium text-neutral-700 mb-1">Password</label>
+          <input type="password" id="auth-password" required placeholder="••••••••" class="pill-input w-full" />
+        </div>
+        <button type="submit" id="auth-submit-btn" class="btn-pill w-full font-sans font-semibold text-sm py-3.5 mt-2">
+          Continue
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== INTERACTIVE JAVASCRIPT ==================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Mobile Navigation Toggle
+      const mobileMenuToggle = document.getElementById('mobile-menu-toggle');
+      const mobileMenu = document.getElementById('mobile-menu');
+      mobileMenuToggle.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+
+      // Close mobile drawer when clicking a link
+      mobileMenu.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+      });
+
+      // 2. Active Navigation Underline on Scroll
+      const navItems = document.querySelectorAll('.nav-item');
+      const sections = ['home', 'services', 'about', 'contact'].map(id => document.getElementById(id));
+      window.addEventListener('scroll', () => {
+        let current = 'home';
+        const scrollPos = window.scrollY + 180;
+        sections.forEach(sec => {
+          if (sec && sec.offsetTop <= scrollPos) {
+            current = sec.id;
+          }
+        });
+        navItems.forEach(item => {
+          if (item.dataset.nav === current) {
+            item.classList.add('underline');
+          } else {
+            item.classList.remove('underline');
+          }
+        });
+      });
+
+      // 3. Interactive Scheduler Data (Replicating Monday Dec 14 & Tuesday Dec 15 + additional dates)
+      const schedulePages = [
+        {
+          day1: {
+            label: 'TOMORROW',
+            name: 'Monday',
+            date: 'Dec 14',
+            slots: ['9:00 AM', '9:50 AM', '10:40 AM', '11:30 AM', '2:00 PM']
+          },
+          day2: {
+            label: 'THIS WEEK',
+            name: 'Tuesday',
+            date: 'Dec 15',
+            slots: ['9:00 AM', '9:50 AM', '10:40 AM', '1:15 PM', '3:30 PM']
+          }
+        },
+        {
+          day1: {
+            label: 'THIS WEEK',
+            name: 'Wednesday',
+            date: 'Dec 16',
+            slots: ['9:50 AM', '10:40 AM', '11:30 AM', '2:00 PM', '4:15 PM']
+          },
+          day2: {
+            label: 'THIS WEEK',
+            name: 'Thursday',
+            date: 'Dec 17',
+            slots: ['9:00 AM', '10:40 AM', '12:00 PM', '2:50 PM', '4:30 PM']
+          }
+        },
+        {
+          day1: {
+            label: 'THIS WEEK',
+            name: 'Friday',
+            date: 'Dec 18',
+            slots: ['9:00 AM', '9:50 AM', '11:30 AM', '2:00 PM']
+          },
+          day2: {
+            label: 'NEXT WEEK',
+            name: 'Monday',
+            date: 'Dec 21',
+            slots: ['9:00 AM', '9:50 AM', '10:40 AM', '11:30 AM', '2:00 PM']
+          }
+        }
+      ];
+
+      let currentPageIdx = 0;
+      let selectedSlot = null;
+
+      const day1LabelEl = document.getElementById('day1-label');
+      const day1NameEl = document.getElementById('day1-name');
+      const day1DateEl = document.getElementById('day1-date');
+      const day2LabelEl = document.getElementById('day2-label');
+      const day2NameEl = document.getElementById('day2-name');
+      const day2DateEl = document.getElementById('day2-date');
+      const slotsGridEl = document.getElementById('slots-grid');
+      const prevDaysBtn = document.getElementById('prev-days-btn');
+      const nextDaysBtn = document.getElementById('next-days-btn');
+
+      const bookingCheckout = document.getElementById('booking-checkout');
+      const bookingConfirmed = document.getElementById('booking-confirmed');
+      const chosenSlotSummary = document.getElementById('chosen-slot-summary');
+      const cancelSlotBtn = document.getElementById('cancel-slot-btn');
+      const bookingForm = document.getElementById('booking-form');
+      const confirmedDetails = document.getElementById('confirmed-details');
+      const resetBookingBtn = document.getElementById('reset-booking-btn');
+
+      function renderSchedule() {
+        const page = schedulePages[currentPageIdx];
+        day1LabelEl.textContent = page.day1.label;
+        day1NameEl.textContent = page.day1.name;
+        day1DateEl.textContent = page.day1.date;
+
+        day2LabelEl.textContent = page.day2.label;
+        day2NameEl.textContent = page.day2.name;
+        day2DateEl.textContent = page.day2.date;
+
+        prevDaysBtn.disabled = currentPageIdx === 0;
+        nextDaysBtn.disabled = currentPageIdx === schedulePages.length - 1;
+
+        slotsGridEl.innerHTML = '';
+
+        [page.day1, page.day2].forEach(dayObj => {
+          const col = document.createElement('div');
+          col.className = 'flex flex-col space-y-2.5';
+
+          dayObj.slots.forEach(time => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'slot-btn w-full py-3.5 px-3 text-center';
+            btn.textContent = time;
+
+            const slotKey = `${dayObj.name}, ${dayObj.date} at ${time}`;
+            if (selectedSlot === slotKey) {
+              btn.classList.add('selected');
+            }
+
+            btn.addEventListener('click', () => {
+              selectedSlot = slotKey;
+              renderSchedule();
+              bookingConfirmed.classList.add('hidden');
+              bookingCheckout.classList.remove('hidden');
+              chosenSlotSummary.textContent = `${slotKey} IST`;
+            });
+
+            col.appendChild(btn);
+          });
+
+          slotsGridEl.appendChild(col);
+        });
+      }
+
+      prevDaysBtn.addEventListener('click', () => {
+        if (currentPageIdx > 0) {
+          currentPageIdx--;
+          renderSchedule();
+        }
+      });
+
+      nextDaysBtn.addEventListener('click', () => {
+        if (currentPageIdx < schedulePages.length - 1) {
+          currentPageIdx++;
+          renderSchedule();
+        }
+      });
+
+      cancelSlotBtn.addEventListener('click', () => {
+        selectedSlot = null;
+        bookingCheckout.classList.add('hidden');
+        renderSchedule();
+      });
+
+      bookingForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('book-name').value.trim();
+        const email = document.getElementById('book-email').value.trim();
+        if (!name || !email || !selectedSlot) return;
+
+        bookingCheckout.classList.add('hidden');
+        bookingConfirmed.classList.remove('hidden');
+        confirmedDetails.textContent = `Confirmed for ${name} on ${selectedSlot} IST. Calendar invitation sent to ${email}.`;
+        bookingForm.reset();
+      });
+
+      resetBookingBtn.addEventListener('click', () => {
+        selectedSlot = null;
+        bookingConfirmed.classList.add('hidden');
+        renderSchedule();
+      });
+
+      renderSchedule();
+
+      // 4. Service Links Pre-fill Context in Scheduler or Proposal Form
+      const serviceBadge = document.getElementById('selected-service-badge');
+      document.querySelectorAll('.service-trigger').forEach(trigger => {
+        trigger.addEventListener('click', () => {
+          const serviceName = trigger.dataset.serviceSelect;
+          if (serviceName) {
+            serviceBadge.textContent = serviceName;
+            serviceBadge.classList.remove('hidden');
+            const notesInput = document.getElementById('book-notes');
+            if (notesInput) notesInput.value = `${serviceName} Consultation`;
+          }
+        });
+      });
+
+      document.querySelectorAll('.proposal-trigger').forEach(trigger => {
+        trigger.addEventListener('click', () => {
+          const topic = trigger.dataset.proposalTopic;
+          const msgField = document.getElementById('proposal-message');
+          if (topic && msgField && !msgField.value) {
+            msgField.value = `Subject: ${topic}\nProperty location & approximate specifications: `;
+          }
+        });
+      });
+
+      // 5. About "Learn More" Expandable Credentials
+      const learnMoreBtn = document.getElementById('learn-more-btn');
+      const credentialsPanel = document.getElementById('credentials-panel');
+      learnMoreBtn.addEventListener('click', () => {
+        const isHidden = credentialsPanel.classList.contains('hidden');
+        credentialsPanel.classList.toggle('hidden');
+        learnMoreBtn.textContent = isHidden ? 'Show Less' : 'Learn More';
+      });
+
+      // 6. Tailored Proposal Form Submission
+      const proposalForm = document.getElementById('proposal-form');
+      const proposalFeedback = document.getElementById('proposal-feedback');
+      proposalForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const firstName = document.getElementById('first-name').value.trim();
+        proposalFeedback.textContent = `Thank you, ${firstName}. A consultant will send your tailored proposal within one business day.`;
+        proposalFeedback.classList.remove('hidden');
+        proposalForm.reset();
+      });
+
+      // 7. Sign Up / Login Modal
+      const authModal = document.getElementById('auth-modal');
+      const authModalTitle = document.getElementById('auth-modal-title');
+      const authNameWrap = document.getElementById('auth-name-wrap');
+      const openSignupBtn = document.getElementById('open-signup-btn');
+      const openLoginBtn = document.getElementById('open-login-btn');
+      const closeAuthModal = document.getElementById('close-auth-modal');
+      const authForm = document.getElementById('auth-form');
+
+      function openAuth(mode) {
+        if (mode === 'signup') {
+          authModalTitle.textContent = 'Create Client Account';
+          authNameWrap.classList.remove('hidden');
+        } else {
+          authModalTitle.textContent = 'Client Sign In';
+          authNameWrap.classList.add('hidden');
+        }
+        authModal.classList.remove('hidden');
+      }
+
+      openSignupBtn.addEventListener('click', () => openAuth('signup'));
+      openLoginBtn.addEventListener('click', () => openAuth('login'));
+      closeAuthModal.addEventListener('click', () => authModal.classList.add('hidden'));
+      authModal.addEventListener('click', (e) => {
+        if (e.target === authModal) authModal.classList.add('hidden');
+      });
+
+      authForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = document.getElementById('auth-email').value.trim();
+        authModal.classList.add('hidden');
+        openLoginBtn.textContent = email.split('@')[0].toUpperCase();
+        openSignupBtn.classList.add('hidden');
+        authForm.reset();
+      });
+    });
+  </script>
+</body>
+</html>
